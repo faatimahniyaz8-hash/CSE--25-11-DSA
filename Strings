@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <string.h>
+
+void reverseptr(char *str) {
+    char *st = str;
+    char *end = str + strlen(str) - 1;
+
+    while (st < end) {
+        char temp = *st;
+        *st = *end;
+        *end = temp;
+
+        st++;
+        end--;
+    }
+
+    printf("%s\n", str);
+}
+void reversestring(char str[]) {
+    int st = 0, end = strlen(str) - 1;
+
+    while (st <= end) {
+        char temp = str[st];
+        str[st] = str[end];
+        str[end] = temp;
+
+        st++;
+        end--;
+    }
+
+    printf("%s\n",str);
+}
+
+int main() {
+    char str[67];
+printf("enter string :");
+   fgets(str,sizeof(str),stdin);
+reversestring(str);
+    # reverseptr(str);
+
+    return 0;
+}
