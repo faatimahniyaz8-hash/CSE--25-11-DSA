@@ -1,6 +1,51 @@
 #include <stdio.h>
 #include <string.h>
+//copy string
+void copystring(char str[])
+{
+    char temp[50] = "";
+    int i = 0;
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        temp[i] = str[i];
+    }
+    temp[i] = '\0';
+    printf("copied string = %s", temp);
+}
+void copystring2(char *str, char *p)
+{
+    char *start = p;
+    while (*str != '\0')
+    {
+        *p = *str;
+        p++;
+        str++;
+    }
+    *p = '\0';
+    printf("copied string =%s", start);
+}
+//find length of string
 
+void stringlength(char str[])
+{
+    int i = 0;
+    while (str[i] != '\0')
+    {
+        i++;
+    }
+    printf("size of string = %d", i - 1);
+}
+void stringlength2(char *str)
+{
+    int i = 0;
+    while (*str != '\0')
+    {
+        i++;
+        str++;
+    }
+    printf("%d", i - 1);
+}
+//reverse a string
 void reverseptr(char *str) {
     char *st = str;
     char *end = str + strlen(str) - 1;
