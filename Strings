@@ -1,5 +1,19 @@
 #include <stdio.h>
 #include <string.h>
+//concatinate
+void concatenation(char *str, char *p)
+{
+    char *start = p;
+    p = p + strlen(p);
+    while (*str != '\0')
+    {
+        *p = *str;
+        p++;
+        str++;
+    }
+    *p = '\0';
+    printf("%s", start);
+}
 //palindrome
 bool palindrome(char str[])
 {
