@@ -1,0 +1,87 @@
+#include <stdio.h>
+void displayArray(int arr[], int size)
+{
+    if (size == 0)
+    {
+        printf("Array is empty.\n");
+        return;
+    }
+
+    for (int i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+void linearSearch(int arr[], int size, int target)
+{
+    int flag = 0;
+    for (int i = 0; i < size; i++)
+    {
+        if (arr[i] == target)
+        {
+            printf("array found at = %d", i);
+            flag = 1;
+        }
+    }
+    if (flag == 0)
+    {
+        printf("index not found\n");
+    }
+}
+
+void insertElement(int arr[], int size, int target, int index)
+{
+    size++;
+    for (int i = size; i > index; i--)
+    {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[index] = target;
+}
+
+void deleteElement(int arr[], int size, int index)
+{
+
+    for (int i = index; i < size - 1; i++)
+    {
+        arr[i] = arr[i + 1];
+    }
+    size--;
+}
+void bubbleSort(int arr[], int size)
+{
+    for (int i = 0; i < size - 1; i++)
+    {
+        for (int j = 0; j < size - i - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+int main()
+{
+    int arr[50];
+    int n = 7;
+    int target;
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+    printf("enter target");
+    scanf("%d", &target);
+    // printf("enter n");
+    // scanf("%d", &n);
+
+    displayArray(arr, n);
+    linearSearch(arr, n, target);
+    insertElement(arr, n, target, 3);
+    displayArray(arr, n);
+    return 0;
+}
