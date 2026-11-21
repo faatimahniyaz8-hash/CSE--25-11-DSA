@@ -1,0 +1,124 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+void traversal(struct Node *head) {
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp -> data);
+        temp = temp -> next;
+    }
+    printf("\n");
+}
+
+struct Node* insatbeginning(struct Node *head, int v) {
+    struct Node *newNode = malloc(sizeof(struct Node));
+
+    newNode -> data = v;
+    newNode -> next = head;
+    head = newNode;
+
+    return head;
+}
+
+struct Node *insatend(struct Node *head, int v) {
+    struct Node *newNode = malloc(sizeof(struct Node));
+
+    newNode -> data = v;
+   
+
+    struct Node *temp = head;
+    while(temp -> next != NULL) {
+        temp = temp -> next;
+    }
+    temp -> next = newNode;
+ newNode -> next = NULL;
+    return head;
+}
+
+struct Node *insatany(struct Node *head, int pos, int value) {
+    struct Node *newNode = malloc(sizeof(struct Node));
+
+    newNode -> data = value;
+    
+    if (pos == 0) return insertbeginning(head, v);
+
+    struct Node *temp = head;
+    for(int i = 0; i < pos - 1; i++) {
+        temp = temp -> next;
+    }
+    newNode -> next = temp -> next;
+    temp -> next = newNode;
+
+    return head;
+    
+}
+
+struct Node *delatend(struct Node *head) {
+    struct Node *temp = head;
+
+    while (temp -> next -> next != NULL) {
+        temp = temp -> next;
+    }
+
+    free(temp -> next);
+    temp -> next = NULL;
+
+    return head;
+}
+
+struct Node *delatbeg(struct Node *head) {
+    struct Node *temp = head;
+
+    head = head -> next;
+    free(temp);
+
+    return head;
+}
+
+struct Node *delatany(struct Node *head, int pos) {
+    if (pos == 0) {
+        head = delatbeg(head);
+        return head;
+    }
+
+    else {
+        struct Node *temp = head;
+        for(int i = 0; i < pos - 1; i++) {
+            temp = temp -> next;
+        }
+        
+        struct Node *del = temp -> next;
+        temp -> next = temp -> next -> next;
+        free(del);
+
+        return head;
+    }
+}
+struct Node *reverse(struct Node *head) {
+struct Node *prev = NULL;
+struct Node *curr = head;
+struct Node *next;
+while (curr != NULL) {
+next = curr->next; 
+curr->next = prev; 
+prev = curr;       
+curr = next;
+}
+return prev;
+}
+int main() 
+{
+   struct Node *h = NULL;
+h = insertend(h, 10);
+h = insertend(h, 20);
+h = insertend(h, 30);
+h = insertbeginning(h, 5);
+h = insatany(h, 40, 3);
+h = reverse(h);
+    return 0;
+}
