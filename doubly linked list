@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+ struct Node {
+    int data;
+    struct Node* prev;
+    struct Node* next;
+} 
+
+Node* insertAtBeginning(Node* head, int v) {
+    Node* newNode = malloc(sizeof(Node));
+    if (!newNode) { printf("Memory allocation failed\n"); 
+}
+    newNode->data = v;
+    newNode->prev = NULL;
+    newNode->next = head;
+
+    if (head != NULL) {
+        head->prev = newNode;
+    }
+    return newNode;
+}
+
+void insertAfter(struct Node *p, int v) {
+if (!p) return;
+struct Node *n = malloc(sizeof *n);
+n->data = v;
+n->prev =p;
+n->next=p->next;
+if (p->next){
+p->next->prev=n;
+p->next=n;
+}
+struct Node *delNode(struct Node *head,
+struct Node *d) {
+if (!d) return head;
+if (d->prev) {
+d->prev->next = d->next;
+}else{
+ head = d->next; }
+
+if(d->next){
+d->next->prev = d->prev;
+}
+free(d);
+return head;
+}
+void displayForward(Node* head) {
+    printf("Forward:  ");
+    while (head != NULL) {
+        printf("%d <-> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+  
+
+
+    return 0;
+}
