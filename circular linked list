@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+ struct Node {
+    int data;
+    struct Node* next;
+} 
+
+
+Node* insertAtFront(Node* head, int v) {
+    Node* newNode = malloc(sizeof(Node));
+    if (!newNode) {
+printf("Memory allocation failed\n"); 
+}
+    newNode->data = v;
+
+   
+    if (head == NULL) {
+        newNode->next = newNode;
+        return newNode;
+    }
+
+   
+    Node* t = head;
+    while (t->next != head) {
+        t = t->next;
+    }
+
+    newNode->next = head;
+    t->next = newNode;
+
+    return newNode; 
+}
+
+
+void display(Node* head) {
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    Node* temp = head;
+    printf("Circular List: ");
+    do {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    } while (temp != head);
+    printf("(back to %d)\n", head->data);
+}
+
+
+int main() {
+    Node* head = NULL;
+
+    head = insertAtFront(head, 30);
+    head = insertAtFront(head, 20);
+    head = insertAtFront(head, 10);
+
+    display(head);
+
+   
+    return 0;
+}
