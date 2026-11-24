@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+ struct Node {
+    int data;
+    struct Node* next;
+} 
+
+Node* push(Node* top, int data) {
+    Node* newNode = malloc(sizeof(Node));
+    if (!newNode) {
+        printf("Stack overflow\n");
+        return top;
+    }
+    newNode->data = data;
+    newNode->next = top;
+    return newNode;
+}
+
+Node* pop(Node* top) {
+    if (top == NULL) {
+        printf("Stack underflow\n");
+        return NULL;
+    }
+    Node* temp = top;
+    top = top->next;
+    free(temp);
+    return top;
+}
+
+int peek(Node* top) {
+    if (top == NULL) {
+        printf("Stack is empty\n");
+        return -1;
+    }
+    return top->data;
+}
+
+int isEmpty(Node* top) {
+    return top == NULL;
+}
+
+int main() {
+    Node* top = NULL;
+
+    top = push(top, 3);
+    top = push(top, 2);
+    top = push(top, 1);
+
+    while (!isEmpty(top)) {
+        printf("%d\n", peek(top));
+        top = pop(top);
+    }
+
+    return 0;
+}
