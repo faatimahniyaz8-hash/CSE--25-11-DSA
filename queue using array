@@ -1,0 +1,89 @@
+#include <stdio.h>
+#define sz 6
+
+int queue[sz];
+int front = 0;
+int rear = -1;
+
+int isEmpty()
+{
+    if(front == -1)
+        return 1;
+    else
+        return 0;
+}
+
+int isFull()
+{
+    if(rear == sz-1)
+        return 1;
+    else
+        return 0;
+}
+void dequeue()
+{
+    if(isEmpty())
+    {
+        printf("Queue Underflow\n");
+    }
+    else
+    {
+        printf("%d deleted\n", queue[front]);
+
+        if(front == rear)
+        {
+            front = 0;
+            rear = -1;
+        }
+        else
+        {
+            front++;
+        }
+    }
+}
+void enqueue(int value)
+{
+    if(isFull())
+    {
+        printf("Queue Overflow\n");
+    }
+    else
+    {
+       
+
+        rear++;
+        queue[rear] = value;
+
+        printf("%d inserted\n", value);
+    }
+}
+
+
+
+void traverse()
+{
+  
+
+    if(isEmpty())
+    {
+        printf("Queue is empty\n");
+    }
+    else
+    {
+        printf("Queue elements:\n");
+
+        for(int i = front; i <= rear; i++)
+        {
+            printf("%d ", queue[i]);
+        }
+
+       
+    }
+}
+
+int main()
+{
+  
+
+    return 0;
+}
