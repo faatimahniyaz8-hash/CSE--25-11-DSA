@@ -15,13 +15,8 @@ int factorial(int n) {
 
 //Fibonacci
 int fibonacci(int n) {
-    if (n == 0) {
-        return 0;
-    }
-
-    if (n == 1) {
-        return 1;
-    }
+   if(n==0 || n==1)
+   return n;
 
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
@@ -65,11 +60,11 @@ void toh(int n, char source, char auxiliary, char destination) {
 int main() {
 
     // Factorial
-    int n = 5;
+    int n = 9;
     printf("Factorial of %d = %d\n", n, factorial(n));
 
     // Fibonacci Series
-    int terms = 7;
+    int terms = 5;
     printf("\nFibonacci Series: ");
 
     for (int i = 0; i < terms; i++) {
@@ -77,12 +72,12 @@ int main() {
     }
 
     // Euclid's GCD
-    int a = 48, b = 18;
-    printf("\n\nGCD of %d and %d = %d\n", a, b, gcd(a, b));
+    int a = 36, b = 6;
+    printf("GCD of %d and %d = %d\n", a, b, gcd(a, b));
 
     // Sum of Digits
-    int num = 12345;
-    printf("\nSum of Digits of %d = %d\n", num, sumDigits(num));
+    int num = 9455;
+    printf("Sum of Digits of %d = %d\n", num, sumDigits(num));
 
    
 
